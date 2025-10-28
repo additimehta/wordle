@@ -31,3 +31,34 @@
 
 
 }
+
+
+.tile {
+  width: 50px;
+  height: 50px;
+  border: 2px solid #3a3a3c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.5rem;
+  margin: 3px;
+  text-transform: uppercase;
+  color: rgb(5, 5, 5);
+}
+
+/* colors like the real Wordle */
+.correct {
+  background-color: #538d4e; /* green */
+  border-color: #538d4e;
+}
+
+.close {
+  background-color: #b59f3b; /* yellow */
+  border-color: #b59f3b;
+}
+
+.wrong {
+  background-color: #595959; /* gray */
+  border-color: #3a3a3c;
+}

@@ -2,7 +2,7 @@ import React from "react";
 
 const WORD_LENGTH = 5;
 
-const Line = ({ guess, solution, isSubmitted}) => {
+const Line = ({ guess, solution, isSubmitted, onWin}) => {
   const tiles = [];
   let score = 0;
 
@@ -21,8 +21,12 @@ const Line = ({ guess, solution, isSubmitted}) => {
       }
     }
 
-    if(score == 6) {
-        alert("YOU WIN!!!!!!")
+    if(score == 5) {
+        setTimeout(() => {
+            alert("YOU WIN!!!!!!")
+            onWin();
+        }, 5);
+
     }
 
     tiles.push(

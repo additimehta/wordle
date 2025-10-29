@@ -14,6 +14,17 @@ function App() {
   console.log({solution});
 
 
+  const ResetGame = async() => {
+    const res = await fetch(API_URL);
+    const data = await res.json();
+    setSolution(data.word);
+    setGuesses(Array(6).fill(null));
+    setCurrentGuess("");
+
+  }
+
+  
+
   // validation is done from the api 
   async function validateWord(word) {
     const response = await fetch("https://words.dev-apis.com/validate-word", {
@@ -77,7 +88,13 @@ function App() {
   return (
     <div className="lines-container">
       {guesses.map((guess, i) => (
-        <Line key={i} guess={i === guesses.findIndex((g) => g === null) ? currentGuess : guess ?? ""} solution={solution} isSubmitted={guess !== null}/>
+        <Line 
+        key={i} 
+        guess={i === guesses.findIndex((g) => g === null) ? currentGuess : guess ?? ""} 
+        solution={solution} 
+        isSubmitted={guess !== null}
+        onWin={ResetGame}
+        />
       ))}
     
       
